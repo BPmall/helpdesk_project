@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>บ้านครบแบบ</title>
+<meta name="claude:search" content="แอปออกแบบบ้านและอาคารภาษาไทย พิมพ์โจทย์แล้วได้ผังห้อง โมเดล 3 มิติ แบบก่อสร้าง โครงสร้าง ประปา ไฟฟ้า ราคา และขั้นตอนก่อสร้าง มีคลังเฟอร์นิเจอร์ งานบิวต์อิน งานไม้ งานโลหะพร้อมรายการตัด และคู่มือสอนใช้งาน House design, floor plan, BOQ and cabinet cut list tool.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header id="top">
+  <a class="logo" href="#design" aria-label="บ้านครบแบบ หน้าออกแบบ"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 15 16 4l13 11v14H3z" fill="#ffd21f"/><path d="M12 29V18h8v11" fill="#12256e"/><path d="M3 15 16 4l13 11" fill="none" stroke="#fff" stroke-width="2.5"/></svg><b>บ้านครบแบบ</b></a>
+  <nav id="nav" aria-label="เมนูหลัก"></nav>
+  <div class="tools"><button id="undo" title="เลิกทำ (Ctrl+Z)">เลิกทำ</button><button id="redo" title="ทำซ้ำ (Ctrl+Y)">ทำซ้ำ</button><button id="fileBtn" aria-haspopup="true">ไฟล์</button></div>
+</header>
+<div id="fileMenu" class="menu" hidden></div>
+
+<main>
+<section id="p-design" class="pg design">
+  <aside class="brief">
+    <h1>อยากได้บ้านแบบไหน</h1>
+    <label class="vh" for="q">โจทย์</label>
+    <textarea id="q" rows="4" placeholder="เช่น บ้าน 2 ชั้น 3 ห้องนอน 2 ห้องน้ำ จอดรถ 2 คัน สไตล์นอร์ดิก ที่ดิน 60 ตร.ว. งบ 3 ล้าน&#10;หรือ ตู้เสื้อผ้าบิวต์อิน กว้าง 2.4 สูง 2.6 เมตร"></textarea>
+    <div class="row"><button id="go" class="pri">ออกแบบเลย</button><button id="ai" hidden>ให้ Claude ช่วยตีโจทย์</button></div>
+    <p id="got" class="got" aria-live="polite"></p>
+    <details id="specBox"><summary>ปรับรายละเอียดโจทย์</summary><div id="spec" class="form"></div></details>
+    <div id="sum" class="sum"></div>
+    <h2>ลองโจทย์ตัวอย่าง</h2>
+    <div id="chips" class="chips"></div>
+  </aside>
+  <div class="stage">
+    <div class="bar" id="vbar"></div>
+    <div id="view"><div id="v3" class="v3"></div><div id="v2" class="v2" hidden></div><div id="walkpad" class="pad" hidden></div><p id="hint" class="hint"></p></div>
+    <div id="insp" class="insp"></div>
+  </div>
+</section>
+<section id="p-examples" class="pg wrap" hidden></section>
+<section id="p-drawings" class="pg wrap" hidden></section>
+<section id="p-craft" class="pg wrap" hidden></section>
+<section id="p-cost" class="pg wrap" hidden></section>
+<section id="p-build" class="pg wrap" hidden></section>
+<section id="p-check" class="pg wrap" hidden></section>
+<section id="p-guide" class="pg wrap" hidden></section>
+</main>
+<dialog id="dlg"><div id="dlgIn"></div></dialog>
+<div id="tour" class="tour" hidden></div>
+<div id="toast" class="toast" role="status" hidden></div>
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script src="js/core.js"></script>
+<script src="js/catalog.js"></script>
+<script src="js/parser.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/view3d.js"></script>
+<script src="js/drawings.js"></script>
+<script src="js/guide.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
